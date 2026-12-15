@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vignesh Venkatesan · Lead SDET</title>
+<meta name="claude:search" content="A short one-page personal website for a Lead SDET. The hero shows a live test run whose passing checks introduce the person, followed by a brief about line, a toolbox of tool chips, three highlight cards, GitHub stats and contact links. Deep navy and amber, like a developer portfolio or test report page, built as a static site for GitHub Pages.">
+<meta name="description" content="Vignesh Venkatesan, Lead SDET. Test automation across web, mobile and API, now focused on testing AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0b1220,#eef2f7);--soft:light-dark(#525c6b,#9aa6b6);
+--card:light-dark(#f3f5f8,#131c2e);--line:light-dark(#e2e6ec,#223049);
+--navy:#0b1f3a;--amber:#ffb400;--pass:#3ddc84;--coral:#ff6b5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid currentColor;white-space:nowrap}
+.btn.solid{background:var(--amber);border-color:var(--amber);color:#0b1220}
+.btn.todo{opacity:.55;border-style:dashed}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.note{background:var(--amber);color:#0b1220;font-size:14px;text-align:center;padding:8px 16px}
+.note[hidden]{display:none}
+
+.hero{background:var(--navy);color:#eef2f7}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:80px;min-height:min(640px,90vh)}
+.hero h1{font-size:clamp(40px,6.5vw,64px)}
+.hero h1 span{display:block;color:var(--amber)}
+.hero p{font-size:20px;color:#c4cddb;margin:18px 0 28px;max-width:30ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.run{background:#060d1a;border:1px solid #223049;border-radius:18px;padding:24px 26px;font:15px/1.9 "JetBrains Mono",ui-monospace,monospace;box-shadow:0 30px 60px -30px #000}
+.run .top{display:flex;gap:7px;margin-bottom:14px}.run .top i{width:11px;height:11px;border-radius:50%;background:#2a3954}
+.run .file{color:#9aa6b6}.run .file b{background:var(--pass);color:#06210f;padding:1px 8px;border-radius:5px;margin-right:8px;font-weight:600}
+.run li{list-style:none;opacity:0;transform:translateY(6px);transition:.35s}
+.run li.on{opacity:1;transform:none}
+.run li::before{content:"✓ ";color:var(--pass);font-weight:600}
+.run ul{margin:6px 0 10px;padding:0}
+.run .sum{color:#9aa6b6;opacity:0;transition:.35s}.run .sum.on{opacity:1}.run .sum b{color:var(--pass)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:48px;gap:36px}}
+
+main section{padding:72px 0 0}
+main h2{font-size:clamp(28px,4vw,38px);margin-bottom:18px}
+.about{font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:36ch;margin:0;font-weight:600}
+.about em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--amber) 55%,transparent) 0)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;border-top:6px solid var(--c)}
+.card h3{font-size:21px;line-height:1.2}.card p{margin:0;color:var(--soft);font-size:16px}
+.card .go{margin-top:auto;font-weight:800;font-size:15px}
+a.card:hover{outline:2px solid var(--ink)}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:16px}.stats img{max-width:100%;height:auto;border-radius:12px}
+.empty{padding:18px;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
+.connect{margin-top:80px;background:var(--navy);color:#eef2f7;padding:64px 0}
+.connect h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:12px}
+.connect p{color:#c4cddb;margin:0 0 26px}
+footer{padding:22px 0;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.run li,.run .sum{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Vignesh Venkatesan<span>Lead SDET</span></h1>
+      <p>I make software prove it works. Now I'm doing the same for AI.</p>
+      <div class="cta">
+        <a class="btn solid" data-link="linkedin" href="#">LinkedIn</a>
+        <a class="btn" data-link="github" href="#">GitHub</a>
+        <a class="btn" data-link="resume" href="#">Resume</a>
+      </div>
+    </div>
+    <div class="run" aria-label="A test run in which four checks pass">
+      <div class="top"><i></i><i></i><i></i></div>
+      <div class="file"><b>PASS</b>vignesh.spec.ts</div>
+      <ul id="checks">
+        <li>8 years in test automation</li>
+        <li>Web, mobile and API</li>
+        <li>Leads QA teams</li>
+        <li>Now testing AI</li>
+      </ul>
+      <div class="sum" id="sum"><b>4 passed</b> · 0 flaky</div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>About</h2>
+    <p class="about">Lead SDET at Expleo. I build automation frameworks that teams trust, and I'm learning <em>how to test AI</em> in public.</p>
+  </section>
+
+  <section>
+    <h2>Toolbox</h2>
+    <div class="chips" id="tools"></div>
+  </section>
+
+  <section>
+    <h2>Highlights</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>On GitHub</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+</main>
+
+<div class="connect">
+  <div class="wrap">
+    <h2>Let's talk testing</h2>
+    <p>Open to conversations on automation, AI quality and training sessions.</p>
+    <div class="cta">
+      <a class="btn solid" data-link="linkedin" href="#">Connect on LinkedIn</a>
+      <a class="btn" data-link="email" href="#">Email</a>
+      <a class="btn solid" data-link="github" href="#">Find me on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">© <span id="yr">2026</span> Vignesh Venkatesan</div></footer>
+
+<script>
+{
+  /* ===== EDIT THESE. Leave "" to keep a placeholder. ===== */
+  const SITE = {
+    linkedin: "https://www.linkedin.com/in/vignesh-venkatesan4297",
+    github: "Vignesh4297", // GitHub username
+    email: "",             // optional public email
+    resume: ""             // e.g. "resume.pdf" (upload it to the repo)
+  };
+
+  const tools = ["Playwright", "Selenium", "Appium", "REST Assured", "Java", "TypeScript", "Python", "TestNG", "Cucumber", "Jenkins", "GitHub Actions", "AI evals"];
+
+  // [title, one line, link, colour]
+  const cards = [
+    ["Agentic QA orchestrator", "Open source. AI agents working across the QA lifecycle.", "https://github.com/Vignesh4297/agentic-qa-orchestrator", "var(--amber)"],
+    ["#TesterLearnsAI", "Short LinkedIn posts on testing AI, written for QA engineers.", "linkedin", "var(--pass)"],
+    ["Teaching", "Playwright and AI testing sessions for QA engineers.", "", "var(--coral)"]
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+  const urls = {
+    linkedin: SITE.linkedin,
+    github: SITE.github ? "https://github.com/" + SITE.github : "",
+    email: SITE.email ? "mailto:" + SITE.email : "",
+    resume: SITE.resume
+  };
+
+  $("tools").innerHTML = tools.map(t => `<span>${esc(t)}</span>`).join("");
+  $("cards").innerHTML = cards.map(([t, d, l, c]) => {
+    const u = l === "linkedin" ? urls.linkedin : l;
+    const inner = `<h3>${esc(t)}</h3><p>${esc(d)}</p>`;
+    return u ? `<a class="card" style="--c:${c}" href="${esc(u)}" target="_blank" rel="noopener">${inner}<span class="go">View →</span></a>`
+             : `<div class="card" style="--c:${c}">${inner}</div>`;
+  }).join("");
+
+  for (const a of document.querySelectorAll("[data-link]")) {
+    const u = urls[a.dataset.link];
+    if (u) { a.href = u; if (!u.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; } }
+    else a.remove(); // hide buttons whose link isn't set yet
+  }
+
+  if (SITE.github) {
+    const u = encodeURIComponent(SITE.github);
+    $("stats").innerHTML = [
+      `https://github-readme-stats.vercel.app/api?username=${u}&show_icons=true&hide_border=true`,
+      `https://github-readme-stats.vercel.app/api/top-langs/?username=${u}&layout=compact&hide_border=true`
+    ].map(s => `<img src="${s}" alt="GitHub stats" loading="lazy">`).join("");
+    let left = 2;
+    for (const im of $("stats").querySelectorAll("img")) im.onerror = () => { im.remove(); if (!--left) $("stats").innerHTML = `<div class="empty">Stats cards appear here on the live site. <a href="https://github.com/${u}" target="_blank" rel="noopener">See my GitHub</a></div>`; };
+  }
+
+  const items = [...document.querySelectorAll("#checks li")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  items.forEach((li, i) => setTimeout(() => li.classList.add("on"), still ? 0 : 500 + i * 550));
+  setTimeout(() => $("sum").classList.add("on"), still ? 0 : 500 + items.length * 550);
+  $("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
